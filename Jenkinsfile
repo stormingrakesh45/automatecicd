@@ -9,7 +9,7 @@ pipeline {
 
     stage('Deploy to EC2') {
       steps {
-        sshagent(['ec2-ssh-key']) {
+        sshagent(['rakesh-pem']) {
           // remove old files on server, copy new files
           sh """
             ssh -o StrictHostKeyChecking=no ubuntu@52.91.154.113 'rm -rf /var/www/html/stormpegasus/*'
